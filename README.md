@@ -3,6 +3,8 @@
 One-screen dashboard for the management and staff of a Malaysian counselling unit.
 Static HTML, CSS and vanilla JavaScript — no backend, no database, no login.
 
+**Live site:** <https://mohamadfirdausrosli23-dev.github.io/dashboard-kaunseling-unit/>
+
 ## What it does
 
 | Region | Purpose |
@@ -43,5 +45,5 @@ on once, open **Settings → Pages → Source: Deploy from a branch → `main` /
 Save**. After that, every push to `main` updates the live site automatically.
 
 ```
-https://<user>.github.io/<repo>/
+https://mohamadfirdausrosli23-dev.github.io/dashboard-kaunseling-unit/
 ```
