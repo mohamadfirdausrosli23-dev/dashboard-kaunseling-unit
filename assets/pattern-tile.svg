@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#f8fafc"/>
+  <g stroke="#a9c5e8" stroke-width="1" fill="none" stroke-linecap="square">
+    <path d="M0 37 H50 M50 37 V87 M50 87 H100 M100 37 H150 M150 37 V87 M150 87 H200"/>
+    <path d="M0 137 H50 M50 137 V87 M100 137 H150 M150 137 V87 M100 37 V87"/>
+    <path d="M0 87 H50 M100 87 V137 M200 37 H150 M0 37 V87"/>
+  </g>
+  <g fill="#ffffff" stroke="#7fa4d2" stroke-width="1.2">
+    <circle cx="50" cy="37" r="5"/>
+    <circle cx="100" cy="37" r="5"/>
+    <circle cx="150" cy="37" r="5"/>
+    <circle cx="0" cy="87" r="5"/>
+    <circle cx="50" cy="87" r="5"/>
+    <circle cx="100" cy="87" r="5"/>
+    <circle cx="150" cy="87" r="5"/>
+    <circle cx="200" cy="87" r="5"/>
+    <circle cx="50" cy="137" r="5"/>
+    <circle cx="100" cy="137" r="5"/>
+    <circle cx="150" cy="137" r="5"/>
+  </g>
+</svg>

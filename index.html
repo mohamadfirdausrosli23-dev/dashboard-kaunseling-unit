@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Kaunseling Unit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --img-hero:url("assets/hero-banner.svg");
+  --img-tile:url("assets/pattern-tile.svg");
+  --ink:#14181f;
+  --ink-soft:rgba(20,24,31,.56);
+  --ink-faint:rgba(20,24,31,.38);
+  --page:#eef0f3;
+  --navy:#14304f;
+  --navy-deep:#0d2238;
+  --gold:#b0862f;
+  --slate:#5a6675;
+  --ok:#2c6e52;
+  --ok-bg:#e6f1ec;
+  --warn:#9a5b12;
+  --warn-bg:#fbf0de;
+  --hair:rgba(20,24,31,.10);
+  --hair-strong:rgba(20,24,31,.18);
+  --card:rgba(255,255,255,.72);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ui:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font:400 13px/1.45 var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  height:100vh;
+  min-height:860px;
+  display:flex;
+  flex-direction:column;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:var(--img-tile) repeat;
+  background-size:420px 420px;
+  opacity:.05;
+  pointer-events:none;
+  z-index:0;
+}
+.mono{font-family:var(--font-mono)}
+.eyebrow{
+  margin:0;
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+
+/* ---------- header band ---------- */
+.topbar{
+  position:relative;
+  z-index:1;
+  background:
+    linear-gradient(100deg,rgba(13,34,56,.90) 0%,rgba(13,34,56,.80) 46%,rgba(20,48,79,.72) 100%),
+    var(--img-hero) center/cover no-repeat;
+  border-bottom:1px solid rgba(176,134,47,.45);
+}
+.topbar__inner{
+  max-width:1440px;
+  margin:0 auto;
+  padding:10px 20px;
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand__mark{flex:none;width:38px;height:38px}
+.brand .eyebrow{color:#e6c88b}
+.brand h1{
+  margin:4px 0 2px;
+  font:800 19px/1.1 var(--font-ui);
+  letter-spacing:-.02em;
+  color:#fff;
+}
+.brand p.sub{margin:0;font:400 12px/1.3 var(--font-ui);color:rgba(255,255,255,.72)}
+.topbar__meta{
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:7px;
+  text-align:right;
+}
+.badge{
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.14em;
+  color:#f0d9a6;
+  border:1px solid rgba(240,217,166,.5);
+  border-radius:999px;
+  padding:6px 11px;
+  white-space:nowrap;
+}
+.topbar__meta .mono{
+  font-size:9.5px;
+  letter-spacing:.12em;
+  color:rgba(255,255,255,.62);
+  white-space:nowrap;
+}
+.topbar__reset{
+  appearance:none;
+  border:1px solid rgba(255,255,255,.28);
+  background:transparent;
+  color:rgba(255,255,255,.72);
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:6px 11px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.topbar__reset:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.topbar__reset:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- layout ---------- */
+main{
+  position:relative;
+  z-index:1;
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  max-width:1440px;
+  margin:0 auto;
+  padding:10px 20px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+section{
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--hair);
+  border-radius:10px;
+  box-shadow:0 18px 40px -28px rgba(13,34,56,.45);
+  padding:11px 14px;
+}
+.sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:9px;
+}
+.sec-head h2{
+  margin:5px 0 0;
+  font:800 15.5px/1.2 var(--font-ui);
+  letter-spacing:-.015em;
+  color:var(--navy-deep);
+}
+.sec-head .hint{
+  margin:0;
+  max-width:400px;
+  text-align:right;
+  font:400 11.5px/1.3 var(--font-ui);
+  color:var(--ink-soft);
+}
+
+/* ---------- region 1 : KPI ---------- */
+.scope{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.scope__txt{
+  font:500 9.5px/1.3 var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--slate);
+  text-align:right;
+}
+.scope__txt b{color:var(--navy);font-weight:500}
+.linkbtn{
+  appearance:none;
+  border:1px solid var(--hair-strong);
+  background:rgba(255,255,255,.7);
+  color:var(--navy);
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:6px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .25s var(--ease),border-color .25s var(--ease);
+}
+.linkbtn:hover{background:#fff;border-color:rgba(20,48,79,.4)}
+.linkbtn[hidden]{display:none}
+
+.kpi{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);
+  gap:12px;
+}
+.kpi__card{
+  background:rgba(255,255,255,.86);
+  border:1px solid var(--hair);
+  border-radius:9px;
+  padding:10px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+}
+.kpi__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi__label{
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+.kpi__icon{width:17px;height:17px;color:var(--navy);opacity:.55;flex:none}
+.kpi__value{
+  font:800 30px/1 var(--font-ui);
+  letter-spacing:-.03em;
+  color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.kpi__sub{margin:0;font:400 11.5px/1.35 var(--font-ui);color:var(--ink-soft)}
+.kpi__sub b{font-weight:600;color:var(--ink)}
+
+.kpi__card--context{gap:0;padding-bottom:9px}
+.ctx{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:4px 12px;
+  margin:0;
+  align-items:baseline;
+}
+.ctx dt{
+  font:500 9.5px/1.4 var(--font-mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--slate);
+  white-space:nowrap;
+}
+.ctx dd{margin:0;font:500 11.5px/1.4 var(--font-ui);color:var(--ink);min-width:0}
+.ctx__note{
+  margin:7px 0 0;
+  padding-top:7px;
+  border-top:1px solid var(--hair);
+  font:400 10px/1.35 var(--font-ui);
+  color:var(--ink-faint);
+}
+
+/* ---------- region 2 : filters + charts ---------- */
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 24px;
+  padding:10px 12px;
+  background:rgba(255,255,255,.6);
+  border:1px solid var(--hair);
+  border-radius:9px;
+  margin-bottom:10px;
+}
+.fgroup{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fgroup__label{
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{
+  appearance:none;
+  border:1px solid var(--hair-strong);
+  background:rgba(255,255,255,.75);
+  color:var(--ink);
+  font:500 11.5px/1 var(--font-ui);
+  padding:6px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);
+}
+.chip:hover{background:#fff;border-color:rgba(20,48,79,.42)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:focus-visible,.linkbtn:focus-visible,.seg__btn:focus-visible,.pill:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+.chip--sm{padding:6px 8px;font-size:11px}
+
+.seg{
+  display:inline-flex;
+  border:1px solid var(--hair-strong);
+  border-radius:999px;
+  padding:2px;
+  background:rgba(255,255,255,.7);
+}
+.seg__btn{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--ink-soft);
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:7px 13px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease);
+}
+.seg__btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+.charts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.chart{
+  background:rgba(255,255,255,.6);
+  border:1px solid var(--hair);
+  border-radius:9px;
+  padding:10px 12px 11px;
+  min-width:0;
+}
+.chart__head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:9px;
+}
+.chart__title{
+  margin:0;
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+.chart__note{font:400 10.5px/1 var(--font-ui);color:var(--ink-faint)}
+
+.bars{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:6px;
+  align-items:end;
+}
+.bar{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.bar__track{
+  width:100%;
+  height:84px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  gap:4px;
+}
+.bar__v{
+  font:500 10px/1 var(--font-mono);
+  color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+}
+.bar__v--zero{color:var(--ink-faint)}
+.bar__fill{
+  display:block;
+  width:100%;
+  max-width:26px;
+  height:calc(var(--p,0) * 1%);
+  min-height:2px;
+  background:var(--navy);
+  border-radius:3px 3px 0 0;
+  transition:height .45s var(--ease),background-color .3s var(--ease);
+}
+.bar__fill--zero{background:rgba(20,24,31,.14)}
+.bar__fill--gold{background:var(--gold)}
+.bar__m{
+  font:500 10px/1 var(--font-mono);
+  letter-spacing:.04em;
+  color:var(--ink-soft);
+  position:relative;
+  padding-bottom:5px;
+}
+.bar__m::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:4px;
+  height:4px;
+  margin-left:-2px;
+  border-radius:50%;
+  background:transparent;
+}
+.bar--ref .bar__m::after{background:var(--gold)}
+.bar--ref .bar__m{color:var(--navy)}
+
+.isu{display:flex;flex-direction:column;gap:6px}
+.isu__row{display:grid;grid-template-columns:70px minmax(0,1fr) 24px;align-items:center;gap:10px}
+.isu__n{font:500 11.5px/1 var(--font-ui);color:var(--ink)}
+.isu__bar{
+  height:8px;
+  background:rgba(20,24,31,.07);
+  border-radius:999px;
+  overflow:hidden;
+}
+.isu__bar i{
+  display:block;
+  height:100%;
+  width:calc(var(--p,0) * 1%);
+  min-width:0;
+  background:var(--navy);
+  border-radius:999px;
+  transition:width .45s var(--ease),background-color .3s var(--ease),opacity .3s var(--ease);
+}
+.isu__row--top .isu__bar i{background:var(--gold)}
+.isu__v{
+  font:500 10.5px/1 var(--font-mono);
+  color:var(--ink-soft);
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.chart-caption{
+  margin:9px 0 0;
+  font:500 9.5px/1.3 var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+.chart-caption--empty{color:var(--warn)}
+
+/* ---------- region 3 : tracking ---------- */
+#tracking{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.tablewrap{
+  flex:1 1 auto;
+  min-height:140px;
+  overflow:auto;
+  border:1px solid var(--hair);
+  border-radius:9px;
+  background:rgba(255,255,255,.7);
+}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#f3f5f7;
+  border-bottom:1px solid var(--hair-strong);
+  padding:6px 10px;
+  text-align:left;
+  font:500 9.5px/1 var(--font-mono);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--slate);
+  white-space:nowrap;
+}
+tbody td{
+  padding:5px 10px;
+  border-bottom:1px solid var(--hair);
+  font-size:12px;
+  vertical-align:middle;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+tbody tr{cursor:pointer;transition:background-color .2s var(--ease)}
+tbody tr:hover{background:rgba(20,48,79,.045)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.flash{animation:flash .7s var(--ease)}
+@keyframes flash{
+  0%{background:rgba(176,134,47,.24)}
+  100%{background:transparent}
+}
+.cell-kod{font:500 11px/1 var(--font-mono);color:var(--slate)}
+.cell-klien{font-weight:600;color:var(--ink)}
+.cell-tarikh{font:400 11.5px/1 var(--font-mono);color:var(--ink-soft)}
+.cell-nota{color:var(--ink-soft)}
+.tag{
+  display:inline-block;
+  font:500 10.5px/1 var(--font-ui);
+  padding:4px 8px;
+  border-radius:5px;
+  background:rgba(20,48,79,.07);
+  color:var(--navy);
+}
+.pill{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid transparent;
+  border-radius:999px;
+  padding:4px 9px;
+  font:600 11px/1 var(--font-ui);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pill--selesai{background:var(--ok-bg);color:var(--ok);border-color:rgba(44,110,82,.22)}
+.pill--susulan{background:var(--warn-bg);color:var(--warn);border-color:rgba(154,91,18,.24)}
+.pill:hover{border-color:currentColor}
+.empty{
+  padding:26px 16px;
+  text-align:center;
+  font:400 12px/1.5 var(--font-ui);
+  color:var(--ink-soft);
+}
+.table-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:9px;
+  font:500 9.5px/1.3 var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charts{grid-template-columns:minmax(0,1fr)}
+  .col-kaunselor,.col-nota{display:none}
+}
+@media (max-width:720px){
+  .topbar__inner{flex-direction:column;align-items:flex-start;gap:12px}
+  .topbar__meta{align-items:flex-start;text-align:left}
+  .kpi{grid-template-columns:minmax(0,1fr)}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .scope{justify-content:flex-start}
+  .scope__txt{text-align:left}
+  .col-jantina,.col-tarikh{display:none}
+  .kpi__value{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="rgba(255,255,255,.06)" stroke="#e6c88b" stroke-width="1"/>
+        <path d="M11 15.5h11.5a2.5 2.5 0 0 1 2.5 2.5v5.5a2.5 2.5 0 0 1-2.5 2.5H18l-4 3.4v-3.4h-3A2.5 2.5 0 0 1 8.5 23.5V18a2.5 2.5 0 0 1 2.5-2.5Z" fill="none" stroke="#e6c88b" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M18.5 21.5H27a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-1.5v3l-3.6-3H18.5a2.5 2.5 0 0 1-2.5-2.5" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Unit Kaunseling &amp; Psikologi</p>
+        <h1>Dashboard Kaunseling Unit</h1>
+        <p class="sub">Statistik sesi dan tracking susulan klien — satu skrin.</p>
+      </div>
+    </div>
+    <div class="topbar__meta">
+      <span class="badge">Data contoh · Bukan rekod sebenar</span>
+      <span class="mono">TEMPOH DATA: JANUARI – DISEMBER 2026</span>
+      <button type="button" class="topbar__reset" id="clearBtn">Set semula data contoh</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 01 · RINGKASAN UTAMA ============ -->
+  <section id="ringkasan" aria-labelledby="h-ringkasan">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">01 · Ringkasan Utama</p>
+        <h2 id="h-ringkasan">Prestasi unit secara keseluruhan</h2>
+      </div>
+      <div class="scope">
+        <span class="scope__txt" id="scopeTxt">Skop: semua rekod</span>
+        <button type="button" class="linkbtn" id="resetBtn" hidden>Tetap semula</button>
+      </div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi__card">
+        <div class="kpi__top">
+          <span class="kpi__label">Jumlah sesi</span>
+          <svg class="kpi__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7.5L4.5 16v-2.5H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z"/><path d="M16.5 8.5H17a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 17 14.5h-.5"/></svg>
+        </div>
+        <div class="kpi__value" id="kpiSesi">0</div>
+        <p class="kpi__sub" id="kpiSesiSub">daripada 0 sesi keseluruhan</p>
+      </div>
+
+      <div class="kpi__card">
+        <div class="kpi__top">
+          <span class="kpi__label">Jumlah klien</span>
+          <svg class="kpi__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7" r="2.7"/><path d="M2.5 16.5a5 5 0 0 1 10 0"/><circle cx="14.2" cy="8.2" r="2.1"/><path d="M14.5 12.2a4 4 0 0 1 3 4.3"/></svg>
+        </div>
+        <div class="kpi__value" id="kpiKlien">0</div>
+        <p class="kpi__sub" id="kpiKlienSub">klien unik · 0 kaunselor terlibat</p>
+      </div>
+
+      <div class="kpi__card">
+        <div class="kpi__top">
+          <span class="kpi__label">Sesi bulan ini</span>
+          <svg class="kpi__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="14.4" height="13" rx="2"/><path d="M2.8 8.2h14.4M6.5 2.4v3M13.5 2.4v3"/></svg>
+        </div>
+        <div class="kpi__value" id="kpiBulan">0</div>
+        <p class="kpi__sub" id="kpiBulanSub">Disember 2026</p>
+      </div>
+
+      <div class="kpi__card kpi__card--context">
+        <div class="kpi__top">
+          <span class="kpi__label">Konteks Malaysia · data contoh</span>
+          <svg class="kpi__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 17.5 6v1.2h-15V6L10 2.5Z"/><path d="M4.5 7.2v7.3M8.2 7.2v7.3M11.8 7.2v7.3M15.5 7.2v7.3M2.5 17h15"/></svg>
+        </div>
+        <dl class="ctx">
+          <dt>Kaunselor berdaftar</dt><dd id="ctxKaunselor">—</dd>
+          <dt>Isu paling kerap</dt><dd id="ctxIsu">—</dd>
+          <dt>Perlu susulan</dt><dd id="ctxSusulan">—</dd>
+        </dl>
+        <p class="ctx__note">Rujukan: Kod Etika Kaunselor (LKM) — kerahsiaan rekod klien diutamakan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · PENAPIS & CARTA ============ -->
+  <section id="penapis" aria-labelledby="h-penapis">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">02 · Penapis &amp; Carta</p>
+        <h2 id="h-penapis">Lihat pola mengikut jantina, isu dan bulan</h2>
+      </div>
+      <div class="seg" role="group" aria-label="Metrik carta bulanan">
+        <button type="button" class="seg__btn" data-metrik="sesi" aria-pressed="true">Sesi</button>
+        <button type="button" class="seg__btn" data-metrik="klien" aria-pressed="false">Klien</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="fgroup">
+        <span class="fgroup__label" id="lblJantina">Jantina</span>
+        <div class="chips" id="chipsJantina" role="group" aria-labelledby="lblJantina"></div>
+      </div>
+      <div class="fgroup">
+        <span class="fgroup__label" id="lblIsu">Isu</span>
+        <div class="chips" id="chipsIsu" role="group" aria-labelledby="lblIsu"></div>
+      </div>
+      <div class="fgroup">
+        <span class="fgroup__label" id="lblBulan">Bulan</span>
+        <div class="chips" id="chipsBulan" role="group" aria-labelledby="lblBulan"></div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart">
+        <div class="chart__head">
+          <p class="chart__title" id="chartBulanTitle">Trend bulanan · sesi</p>
+          <span class="chart__note">Januari – Disember 2026</span>
+        </div>
+        <div class="bars" id="bars" role="img" aria-label="Carta bar bulanan"></div>
+      </div>
+
+      <div class="chart">
+        <div class="chart__head">
+          <p class="chart__title" id="chartIsuTitle">Pecahan isu · sesi</p>
+          <span class="chart__note">Susunan mengikut jumlah</span>
+        </div>
+        <div class="isu" id="isu" role="img" aria-label="Carta bar mengikut isu"></div>
+      </div>
+    </div>
+
+    <p class="chart-caption" id="chartCaption">—</p>
+  </section>
+
+  <!-- ============ 03 · SENARAI TRACKING ============ -->
+  <section id="tracking" aria-labelledby="h-tracking">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">03 · Senarai Tracking</p>
+        <h2 id="h-tracking">Rekod sesi yang sedang dipantau</h2>
+      </div>
+      <p class="hint">Klik satu rekod untuk tukar status antara Selesai dan Perlu susulan. Perubahan disimpan dalam pelayar ini sahaja.</p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <colgroup>
+          <col style="width:9.5%"><col style="width:17%"><col class="col-jantina" style="width:8%">
+          <col style="width:9.5%"><col class="col-tarikh" style="width:10.5%">
+          <col class="col-kaunselor" style="width:15%"><col class="col-nota" style="width:20%">
+          <col style="width:10.5%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Kod</th><th>Klien</th><th class="col-jantina">Jantina</th><th>Isu</th>
+            <th class="col-tarikh">Tarikh</th><th class="col-kaunselor">Kaunselor</th>
+            <th class="col-nota">Nota susulan</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-foot">
+      <span id="footKiri">—</span>
+      <span id="footKanan">—</span>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ *
+   * Data contoh — rekaan sepenuhnya, bukan rekod sebenar.
+   * ------------------------------------------------------------------ */
+  var BULAN_PENUH = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+  var BULAN_PENDEK = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+  var BULAN_SEMASA = 11; /* Disember 2026 — bulan rujukan data contoh */
+  var SENARAI_ISU = ["Akademik","Kerjaya","Kewangan","Keluarga","Sosial","Peribadi"];
+  var SENARAI_JANTINA = ["Lelaki","Perempuan"];
+
+  var REKOD = [
+    {kod:"K-2026-001", klien:"Ahmad Faiz bin Roslan", jantina:"Lelaki", isu:"Akademik", tarikh:"2026-01-14", kaunselor:"Pn. Halimah binti Ismail", nota:"Semakan jadual kelas selepas cuti semester.", status:"selesai"},
+    {kod:"K-2026-002", klien:"Siti Aisyah binti Razak", jantina:"Perempuan", isu:"Keluarga", tarikh:"2026-01-22", kaunselor:"Pn. Rohani binti Ahmad", nota:"Temu janji susulan 3 bulan; tiada isu baharu.", status:"selesai"},
+    {kod:"K-2026-003", klien:"Chong Siew Yan", jantina:"Perempuan", isu:"Kewangan", tarikh:"2026-01-29", kaunselor:"Pn. Rohani binti Ahmad", nota:"Rujukan kepada Unit Kebajikan untuk semakan bantuan.", status:"selesai"},
+    {kod:"K-2026-004", klien:"Nurul Izzah binti Ismail", jantina:"Perempuan", isu:"Kerjaya", tarikh:"2026-02-11", kaunselor:"En. Faizal bin Karim", nota:"Penilaian minat kerjaya selesai; keputusan dikongsi.", status:"selesai"},
+    {kod:"K-2026-005", klien:"Dayangku Nurul Huda binti Awangku Besar", jantina:"Perempuan", isu:"Keluarga", tarikh:"2026-02-25", kaunselor:"Pn. Rohani binti Ahmad", nota:"Menunggu maklum balas keluarga; sesi seterusnya dijadualkan.", status:"selesai"},
+    {kod:"K-2026-006", klien:"Tan Wei Ming", jantina:"Lelaki", isu:"Akademik", tarikh:"2026-03-05", kaunselor:"En. Jason Lim", nota:"Pelan belajar disemak bersama klien.", status:"selesai"},
+    {kod:"K-2026-007", klien:"Amirul Hakim bin Kamarudin", jantina:"Lelaki", isu:"Kerjaya", tarikh:"2026-03-19", kaunselor:"En. Faizal bin Karim", nota:"Sesi kelompok kerjaya dijadualkan pada bulan berikutnya.", status:"selesai"},
+    {kod:"K-2026-008", klien:"Farhanah binti Shafie", jantina:"Perempuan", isu:"Peribadi", tarikh:"2026-03-27", kaunselor:"Pn. Halimah binti Ismail", nota:"Klien diminta hubungi semula selepas peperiksaan.", status:"selesai"},
+    {kod:"K-2026-009", klien:"Muhammad Danish bin Zulkifli", jantina:"Lelaki", isu:"Sosial", tarikh:"2026-04-08", kaunselor:"En. Jason Lim", nota:"Semakan semula aktiviti kokurikulum dan rakan sebaya.", status:"selesai"},
+    {kod:"K-2026-010", klien:"Kavitha a/p Rajendran", jantina:"Perempuan", isu:"Peribadi", tarikh:"2026-04-21", kaunselor:"Pn. Halimah binti Ismail", nota:"Nota sesi dikemas kini; tiada tindakan lanjut.", status:"selesai"},
+    {kod:"K-2026-011", klien:"Mohd Hafiz bin Othman", jantina:"Lelaki", isu:"Kewangan", tarikh:"2026-05-06", kaunselor:"Pn. Rohani binti Ahmad", nota:"Rujukan kepada Unit Kebajikan untuk bantuan kewangan.", status:"selesai"},
+    {kod:"K-2026-012", klien:"Rajesh a/l Krishnan", jantina:"Lelaki", isu:"Kerjaya", tarikh:"2026-05-13", kaunselor:"En. Faizal bin Karim", nota:"Semakan permohonan latihan industri.", status:"selesai"},
+    {kod:"K-2026-013", klien:"Priya a/p Subramaniam", jantina:"Perempuan", isu:"Kewangan", tarikh:"2026-05-20", kaunselor:"Pn. Rohani binti Ahmad", nota:"Susulan jadual pembayaran yuran.", status:"selesai"},
+    {kod:"K-2026-014", klien:"Lim Mei Ling", jantina:"Perempuan", isu:"Akademik", tarikh:"2026-06-10", kaunselor:"En. Jason Lim", nota:"Semakan semula beban kursus semester semasa.", status:"selesai"},
+    {kod:"K-2026-015", klien:"Wong Jun Hao", jantina:"Lelaki", isu:"Sosial", tarikh:"2026-06-24", kaunselor:"En. Jason Lim", nota:"Klien tidak hadir sesi susulan; dihubungi semula.", status:"selesai"},
+    {kod:"K-2026-016", klien:"Nur Amirah binti Zulkarnain", jantina:"Perempuan", isu:"Akademik", tarikh:"2026-07-02", kaunselor:"Pn. Halimah binti Ismail", nota:"Pelan akademik dikemas kini selepas peperiksaan.", status:"selesai"},
+    {kod:"K-2026-017", klien:"Ahmad Faiz bin Roslan", jantina:"Lelaki", isu:"Akademik", tarikh:"2026-07-09", kaunselor:"Pn. Halimah binti Ismail", nota:"Sesi penutup; matlamat tercapai.", status:"selesai"},
+    {kod:"K-2026-018", klien:"Amirul Hakim bin Kamarudin", jantina:"Lelaki", isu:"Kerjaya", tarikh:"2026-07-23", kaunselor:"En. Faizal bin Karim", nota:"Keputusan temu duga dikongsi; sesi ditutup.", status:"selesai"},
+    {kod:"K-2026-019", klien:"Khairul Anuar bin Sulaiman", jantina:"Lelaki", isu:"Peribadi", tarikh:"2026-08-05", kaunselor:"Pn. Halimah binti Ismail", nota:"Nota sesi dikemas kini; tiada tindakan lanjut.", status:"selesai"},
+    {kod:"K-2026-020", klien:"Priya a/p Subramaniam", jantina:"Perempuan", isu:"Kewangan", tarikh:"2026-08-12", kaunselor:"Pn. Rohani binti Ahmad", nota:"Semak semula status bantuan selepas cuti semester.", status:"susulan"},
+    {kod:"K-2026-021", klien:"Kavitha a/p Rajendran", jantina:"Perempuan", isu:"Peribadi", tarikh:"2026-08-26", kaunselor:"Pn. Halimah binti Ismail", nota:"Temu janji susulan 2 minggu belum disahkan.", status:"susulan"},
+    {kod:"K-2026-022", klien:"Ahmad Syazwan bin Idris", jantina:"Lelaki", isu:"Keluarga", tarikh:"2026-09-09", kaunselor:"Pn. Rohani binti Ahmad", nota:"Menunggu maklum balas keluarga.", status:"susulan"},
+    {kod:"K-2026-023", klien:"Tan Wei Ming", jantina:"Lelaki", isu:"Akademik", tarikh:"2026-09-17", kaunselor:"En. Jason Lim", nota:"Semak semula jadual kelas selepas peperiksaan akhir.", status:"susulan"},
+    {kod:"K-2026-024", klien:"Nurul Izzah binti Ismail", jantina:"Perempuan", isu:"Kerjaya", tarikh:"2026-10-08", kaunselor:"En. Faizal bin Karim", nota:"Susulan keputusan permohonan kerjaya.", status:"susulan"},
+    {kod:"K-2026-025", klien:"Lim Mei Ling", jantina:"Perempuan", isu:"Akademik", tarikh:"2026-10-22", kaunselor:"En. Jason Lim", nota:"Klien diminta hubungi semula selepas peperiksaan.", status:"susulan"},
+    {kod:"K-2026-026", klien:"Farhanah binti Shafie", jantina:"Perempuan", isu:"Peribadi", tarikh:"2026-11-05", kaunselor:"Pn. Halimah binti Ismail", nota:"Temu janji susulan perlu dijadualkan semula.", status:"susulan"},
+    {kod:"K-2026-027", klien:"Muhammad Danish bin Zulkifli", jantina:"Lelaki", isu:"Sosial", tarikh:"2026-11-19", kaunselor:"En. Jason Lim", nota:"Semakan semula keadaan sosial selepas cuti.", status:"susulan"},
+    {kod:"K-2026-028", klien:"Rajesh a/l Krishnan", jantina:"Lelaki", isu:"Kerjaya", tarikh:"2026-12-02", kaunselor:"En. Faizal bin Karim", nota:"Menunggu maklum balas majikan latihan industri.", status:"susulan"},
+    {kod:"K-2026-029", klien:"Siti Aisyah binti Razak", jantina:"Perempuan", isu:"Keluarga", tarikh:"2026-12-03", kaunselor:"Pn. Rohani binti Ahmad", nota:"Susulan selepas cuti semester; hubungi klien.", status:"susulan"},
+    {kod:"K-2026-030", klien:"Nur Amirah binti Zulkarnain", jantina:"Perempuan", isu:"Akademik", tarikh:"2026-12-17", kaunselor:"Pn. Halimah binti Ismail", nota:"Semak semula pelan akademik semester baharu.", status:"susulan"}
+  ];
+
+  REKOD.forEach(function (r) {
+    var p = r.tarikh.split("-");
+    r.bulan = parseInt(p[1], 10) - 1;
+    r.hari = parseInt(p[2], 10);
+  });
+
+  /* ------------------------------------------------------------------ *
+   * State — disimpan dalam localStorage pelayar supaya perubahan kekal
+   * antara lawatan. Fall back kepada sessionStorage jika tidak tersedia.
+   * ------------------------------------------------------------------ */
+  var KUNCI = "dku-state-v1";
+  var state = { jantina: "Semua", isu: "Semua", bulan: "Semua", metrik: "sesi", status: {} };
+
+  var STOR = (function () {
+    try {
+      var uji = "__dku_uji__";
+      localStorage.setItem(uji, "1");
+      localStorage.removeItem(uji);
+      return localStorage;
+    } catch (e) {
+      try { return sessionStorage; } catch (e2) { return null; }
+    }
+  })();
+
+  function muatState() {
+    if (!STOR) return;
+    try {
+      var mentah = STOR.getItem(KUNCI);
+      if (!mentah) return;
+      var simpanan = JSON.parse(mentah);
+      if (simpanan && typeof simpanan === "object") {
+        if (simpanan.jantina === "Semua" || SENARAI_JANTINA.indexOf(simpanan.jantina) > -1) state.jantina = simpanan.jantina;
+        if (simpanan.isu === "Semua" || SENARAI_ISU.indexOf(simpanan.isu) > -1) state.isu = simpanan.isu;
+        if (simpanan.bulan === "Semua" || (typeof simpanan.bulan === "number" && simpanan.bulan >= 0 && simpanan.bulan < 12)) state.bulan = simpanan.bulan;
+        if (simpanan.metrik === "sesi" || simpanan.metrik === "klien") state.metrik = simpanan.metrik;
+        if (simpanan.status && typeof simpanan.status === "object") {
+          REKOD.forEach(function (r) {
+            var s = simpanan.status[r.kod];
+            if (s === "selesai" || s === "susulan") state.status[r.kod] = s;
+          });
+        }
+      }
+    } catch (e) { /* storan tidak tersedia — guna data contoh */ }
+  }
+
+  function simpanState() {
+    if (!STOR) return;
+    try { STOR.setItem(KUNCI, JSON.stringify(state)); } catch (e) { /* abaikan */ }
+  }
+
+  function hapusSimpanan() {
+    if (STOR) { try { STOR.removeItem(KUNCI); } catch (e) { /* abaikan */ } }
+    state = { jantina: "Semua", isu: "Semua", bulan: "Semua", metrik: "sesi", status: {} };
+    renderPertama = true;
+    render();
+    simpanState();
+  }
+
+  function statusRekod(r) { return state.status[r.kod] || r.status; }
+
+  /* ------------------------------------------------------------------ *
+   * Utiliti
+   * ------------------------------------------------------------------ */
+  var $ = function (id) { return document.getElementById(id); };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function kiraUnik(senarai, kunci) {
+    var s = {};
+    senarai.forEach(function (r) { s[r[kunci]] = true; });
+    return Object.keys(s).length;
+  }
+
+  function animateNum(el, ke, sertaMerta) {
+    var dari = el.__v === undefined ? 0 : el.__v;
+    if (el.__timer) { clearTimeout(el.__timer); el.__timer = null; }
+    if (sertaMerta || dari === ke || reduceMotion) {
+      el.textContent = ke;
+      el.__v = ke;
+      return;
+    }
+    var t0 = Date.now(), tempoh = 380;
+    function langkah() {
+      var p = Math.min(1, (Date.now() - t0) / tempoh);
+      var v = Math.round(dari + (ke - dari) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v;
+      el.__v = v;
+      if (p < 1) { el.__timer = setTimeout(langkah, 16); }
+      else { el.textContent = ke; el.__v = ke; el.__timer = null; }
+    }
+    el.__timer = setTimeout(langkah, 16);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Bina kawalan sekali
+   * ------------------------------------------------------------------ */
+  function binaChips(id, pilihan, kunci, kecil) {
+    var bekas = $(id);
+    pilihan.forEach(function (nilai, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (kecil ? " chip--sm" : "");
+      b.textContent = kunci === "bulan" ? nilai.label : nilai;
+      b.setAttribute("data-kunci", kunci);
+      b.setAttribute("data-nilai", kunci === "bulan" ? String(nilai.nilai) : nilai);
+      b.setAttribute("aria-pressed", "false");
+      bekas.appendChild(b);
+    });
+  }
+
+  binaChips("chipsJantina", ["Semua"].concat(SENARAI_JANTINA), "jantina", false);
+  binaChips("chipsIsu", ["Semua"].concat(SENARAI_ISU), "isu", false);
+  binaChips("chipsBulan", [{ label: "Semua", nilai: "Semua" }].concat(BULAN_PENDEK.map(function (b, i) {
+    return { label: b, nilai: i };
+  })), "bulan", true);
+
+  var barEls = [];
+  (function binaBars() {
+    var bekas = $("bars");
+    BULAN_PENDEK.forEach(function (b, i) {
+      var col = document.createElement("div");
+      col.className = "bar" + (i === BULAN_SEMASA ? " bar--ref" : "");
+      col.innerHTML =
+        '<div class="bar__track"><span class="bar__v">0</span><i class="bar__fill"></i></div>' +
+        '<span class="bar__m">' + esc(b) + '</span>';
+      bekas.appendChild(col);
+      barEls.push({ col: col, v: col.querySelector(".bar__v"), fill: col.querySelector(".bar__fill") });
+    });
+  })();
+
+  var isuEls = {};
+  (function binaIsu() {
+    var bekas = $("isu");
+    SENARAI_ISU.forEach(function (nama) {
+      var row = document.createElement("div");
+      row.className = "isu__row";
+      row.innerHTML =
+        '<span class="isu__n">' + esc(nama) + '</span>' +
+        '<span class="isu__bar"><i></i></span>' +
+        '<span class="isu__v">0</span>';
+      bekas.appendChild(row);
+      isuEls[nama] = { row: row, bar: row.querySelector("i"), v: row.querySelector(".isu__v") };
+    });
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * Render
+   * ------------------------------------------------------------------ */
+  function tapis() {
+    return REKOD.filter(function (r) {
+      if (state.jantina !== "Semua" && r.jantina !== state.jantina) return false;
+      if (state.isu !== "Semua" && r.isu !== state.isu) return false;
+      if (state.bulan !== "Semua" && r.bulan !== state.bulan) return false;
+      return true;
+    });
+  }
+
+  var renderPertama = true;
+
+  function render(flashKod) {
+    var rekod = tapis();
+    var adaPenapis = state.jantina !== "Semua" || state.isu !== "Semua" || state.bulan !== "Semua";
+
+    /* --- chips & toggle --- */
+    document.querySelectorAll(".chip").forEach(function (b) {
+      var k = b.getAttribute("data-kunci");
+      var n = b.getAttribute("data-nilai");
+      var semasa = k === "bulan" ? String(state.bulan) : state[k];
+      b.setAttribute("aria-pressed", n === semasa ? "true" : "false");
+    });
+    document.querySelectorAll(".seg__btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-metrik") === state.metrik ? "true" : "false");
+    });
+
+    /* --- skop --- */
+    var bahagian = [];
+    if (state.jantina !== "Semua") bahagian.push("Jantina: " + state.jantina);
+    if (state.isu !== "Semua") bahagian.push("Isu: " + state.isu);
+    if (state.bulan !== "Semua") bahagian.push("Bulan: " + BULAN_PENUH[state.bulan]);
+    $("scopeTxt").innerHTML = adaPenapis
+      ? "Skop: ditapis · <b>" + esc(bahagian.join(" · ")) + "</b>"
+      : "Skop: semua rekod";
+    $("resetBtn").hidden = !adaPenapis;
+
+    /* --- KPI --- */
+    var jumSesi = rekod.length;
+    var jumKlien = kiraUnik(rekod, "klien");
+    var jumKaunselor = kiraUnik(rekod, "kaunselor");
+    var sesiBulanIni = rekod.filter(function (r) { return r.bulan === BULAN_SEMASA; }).length;
+    var sesiBulanIniSemua = REKOD.filter(function (r) { return r.bulan === BULAN_SEMASA; }).length;
+
+    animateNum($("kpiSesi"), jumSesi, renderPertama);
+    animateNum($("kpiKlien"), jumKlien, renderPertama);
+    animateNum($("kpiBulan"), sesiBulanIni, renderPertama);
+
+    $("kpiSesiSub").innerHTML = adaPenapis
+      ? "daripada <b>" + REKOD.length + "</b> sesi keseluruhan"
+      : "keseluruhan rekod sesi dalam data contoh";
+    $("kpiKlienSub").innerHTML = "klien unik · <b>" + jumKaunselor + "</b> kaunselor terlibat";
+    $("kpiBulanSub").innerHTML = BULAN_PENUH[BULAN_SEMASA] + " 2026" +
+      (adaPenapis ? " · daripada <b>" + sesiBulanIniSemua + "</b> pada bulan yang sama" : "");
+
+    /* --- kad konteks --- */
+    var kiraIsu = {};
+    rekod.forEach(function (r) { kiraIsu[r.isu] = (kiraIsu[r.isu] || 0) + 1; });
+    var isuAtas = SENARAI_ISU.slice().sort(function (a, b) { return (kiraIsu[b] || 0) - (kiraIsu[a] || 0); })[0];
+    var nSusulan = rekod.filter(function (r) { return statusRekod(r) === "susulan"; }).length;
+    var nSelesai = jumSesi - nSusulan;
+
+    $("ctxKaunselor").textContent = jumKaunselor + " orang";
+    $("ctxIsu").textContent = jumSesi ? isuAtas + " · " + kiraIsu[isuAtas] + " sesi" : "—";
+    $("ctxSusulan").textContent = nSusulan + " rekod";
+
+    /* --- carta bulanan --- */
+    var perBulan = [];
+    for (var i = 0; i < 12; i++) perBulan.push(0);
+    if (state.metrik === "sesi") {
+      rekod.forEach(function (r) { perBulan[r.bulan]++; });
+    } else {
+      var ikutBulan = [];
+      for (var j = 0; j < 12; j++) ikutBulan.push({});
+      rekod.forEach(function (r) { ikutBulan[r.bulan][r.klien] = true; });
+      for (var k = 0; k < 12; k++) perBulan[k] = Object.keys(ikutBulan[k]).length;
+    }
+    var maksBulan = Math.max.apply(null, perBulan) || 1;
+    barEls.forEach(function (el, idx) {
+      var v = perBulan[idx];
+      el.v.textContent = v;
+      el.v.className = "bar__v" + (v === 0 ? " bar__v--zero" : "");
+      el.fill.style.setProperty("--p", v === 0 ? 0 : Math.round((v / maksBulan) * 82));
+      el.fill.className = "bar__fill" + (v === 0 ? " bar__fill--zero" : "") +
+        (state.bulan === idx ? " bar__fill--gold" : "");
+    });
+    $("chartBulanTitle").textContent = "Trend bulanan · " + (state.metrik === "sesi" ? "sesi" : "klien");
+    $("bars").setAttribute("aria-label",
+      "Carta bar bulanan 2026 mengikut " + (state.metrik === "sesi" ? "sesi" : "klien") +
+      ": " + perBulan.map(function (v, i) { return BULAN_PENDEK[i] + " " + v; }).join(", "));
+
+    /* --- carta isu --- */
+    var senaraiIsu = SENARAI_ISU.map(function (n) { return { n: n, v: kiraIsu[n] || 0 }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var maksIsu = senaraiIsu[0].v || 1;
+    senaraiIsu.forEach(function (it, idx) {
+      var el = isuEls[it.n];
+      el.row.style.order = idx;
+      el.row.className = "isu__row" + (idx === 0 && it.v > 0 ? " isu__row--top" : "");
+      el.bar.style.setProperty("--p", it.v === 0 ? 0 : Math.round((it.v / maksIsu) * 100));
+      el.v.textContent = it.v;
+    });
+    $("chartIsuTitle").textContent = "Pecahan isu · sesi";
+    $("isu").setAttribute("aria-label",
+      "Carta bar mengikut isu: " + senaraiIsu.map(function (it) { return it.n + " " + it.v + " sesi"; }).join(", "));
+
+    /* --- kapsyen --- */
+    var cap = $("chartCaption");
+    if (jumSesi === 0) {
+      cap.className = "chart-caption chart-caption--empty";
+      cap.textContent = "Tiada rekod sepadan dengan penapis ini.";
+    } else {
+      cap.className = "chart-caption";
+      cap.textContent = jumSesi + " sesi · " + jumKlien + " klien · " + nSusulan + " perlu susulan";
+    }
+
+    /* --- jadual --- */
+    var tbody = $("tbody");
+    if (jumSesi === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty">Tiada rekod sepadan dengan penapis ini. Klik "Tetap semula" untuk kembali ke semua rekod.</td></tr>';
+    } else {
+      var disusun = rekod.slice().sort(function (a, b) {
+        return a.tarikh < b.tarikh ? 1 : a.tarikh > b.tarikh ? -1 : 0;
+      });
+      tbody.innerHTML = disusun.map(function (r) {
+        var st = statusRekod(r);
+        var label = st === "selesai" ? "Selesai" : "Perlu susulan";
+        return '<tr data-kod="' + esc(r.kod) + '">' +
+          '<td class="cell-kod">' + esc(r.kod) + '</td>' +
+          '<td class="cell-klien" title="' + esc(r.klien) + '">' + esc(r.klien) + '</td>' +
+          '<td class="col-jantina">' + esc(r.jantina) + '</td>' +
+          '<td><span class="tag">' + esc(r.isu) + '</span></td>' +
+          '<td class="cell-tarikh col-tarikh">' + r.hari + " " + BULAN_PENDEK[r.bulan] + " 2026</td>" +
+          '<td class="col-kaunselor" title="' + esc(r.kaunselor) + '">' + esc(r.kaunselor) + '</td>' +
+          '<td class="cell-nota col-nota" title="' + esc(r.nota) + '">' + esc(r.nota) + '</td>' +
+          '<td><button type="button" class="pill pill--' + st + '" aria-label="Tukar status rekod ' + esc(r.kod) +
+            ', kini ' + label + '"><i></i>' + label + '</button></td>' +
+          '</tr>';
+      }).join("");
+    }
+
+    $("footKiri").textContent = jumSesi + " rekod dipaparkan";
+    $("footKanan").textContent = nSelesai + " selesai · " + nSusulan + " perlu susulan";
+
+    if (flashKod) {
+      var baris = tbody.querySelector('tr[data-kod="' + flashKod + '"]');
+      if (baris && !reduceMotion) {
+        baris.classList.add("flash");
+        setTimeout(function () { baris.classList.remove("flash"); }, 700);
+      }
+    }
+
+    renderPertama = false;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Interaksi
+   * ------------------------------------------------------------------ */
+  document.querySelector(".filters").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    var k = b.getAttribute("data-kunci");
+    var n = b.getAttribute("data-nilai");
+    state[k] = k === "bulan" ? (n === "Semua" ? "Semua" : parseInt(n, 10)) : n;
+    simpanState();
+    render();
+  });
+
+  document.querySelector(".seg").addEventListener("click", function (e) {
+    var b = e.target.closest(".seg__btn");
+    if (!b) return;
+    state.metrik = b.getAttribute("data-metrik");
+    simpanState();
+    render();
+  });
+
+  $("resetBtn").addEventListener("click", function () {
+    state.jantina = "Semua";
+    state.isu = "Semua";
+    state.bulan = "Semua";
+    simpanState();
+    render();
+  });
+
+  $("clearBtn").addEventListener("click", function () {
+    hapusSimpanan();
+  });
+
+  $("tbody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr[data-kod]");
+    if (!tr) return;
+    var kod = tr.getAttribute("data-kod");
+    var r = REKOD.filter(function (x) { return x.kod === kod; })[0];
+    if (!r) return;
+    state.status[kod] = statusRekod(r) === "selesai" ? "susulan" : "selesai";
+    simpanState();
+    render(kod);
+  });
+
+  muatState();
+  render();
+})();
+</script>
+</body>
+</html>
